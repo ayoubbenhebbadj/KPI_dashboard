@@ -1,0 +1,21 @@
+# Blueprint Render : https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: kpi-dashboard-api
+    runtime: python
+    rootDir: backend
+    plan: starter            # un disque persistant exige une offre payante
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/sante
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: KPI_DATA_DIR
+        value: /var/data
+      - key: KPI_ALLOWED_ORIGINS
+        sync: false          # à saisir : https://votre-app.vercel.app
+    disk:
+      name: kpi-data
+      mountPath: /var/data
+      sizeGB: 5
